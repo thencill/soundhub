@@ -60,3 +60,10 @@ footer{border-color:#ffffff35}
 .external-sound-card[hidden]{display:none}
 @media(max-width:900px){.external-sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.external-sound-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.external-sound-card{padding:6px}.external-sound-card iframe{width:110px;height:230px}}
+
+/* Meme library visibility control */
+.meme-heading-actions{display:flex;align-items:center;gap:14px}
+.meme-toggle{border:1px solid #9aa6ae;background:#343c43;color:#fff;border-radius:9px;padding:9px 13px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.meme-toggle:hover{background:#293138}
+.external-sound-grid[hidden],.meme-search-wrap[hidden]{display:none}
+@media(max-width:700px){.meme-heading-actions{gap:8px;flex-direction:column;align-items:flex-end}.meme-toggle{padding:8px 10px}}
