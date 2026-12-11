@@ -78,3 +78,21 @@ if (memeSearchInput) {
     });
   });
 }
+
+// Show/hide the community meme library; remember the preference on this device.
+const memeToggle = document.getElementById("toggleMemeSounds");
+const memeGrid = document.getElementById("memeGrid");
+const memeSearch = document.getElementById("memeSearch");
+if (memeToggle && memeGrid && memeSearch) {
+  const setMemeVisibility = visible => {
+    memeGrid.hidden = !visible;
+    memeSearch.hidden = !visible;
+    memeToggle.textContent = visible ? "Hide meme sounds" : "Show meme sounds";
+    memeToggle.setAttribute("aria-expanded", String(visible));
+    try { localStorage.setItem("soundhub-memes-visible", String(visible)); } catch (e) {}
+  };
+  let memesVisible = true;
+  try { memesVisible = localStorage.getItem("soundhub-memes-visible") !== "false"; } catch (e) {}
+  setMemeVisibility(memesVisible);
+  memeToggle.addEventListener("click", () => setMemeVisibility(memeGrid.hidden));
+}
