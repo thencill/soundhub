@@ -48,3 +48,15 @@ footer{border-color:#ffffff35}
 .external-sound-card iframe{display:block;border-radius:8px;background:transparent}
 .external-sound-card p{width:100%;margin:0;display:flex;justify-content:space-between;align-items:center;color:#f8f9fa;font-size:12px;font-weight:700}
 .external-sound-card a{color:#e0e8ee;font-size:11px;font-weight:500}
+
+/* Meme library embeds */
+.meme-search-wrap{display:flex;align-items:center;gap:10px;margin:-3px 0 18px;padding:11px 14px;background:#41484f;border:1px solid #68727b;border-radius:11px;color:#e0e4e7}
+.meme-search-wrap span{font-size:22px}.meme-search-wrap input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:13px 'DM Sans',sans-serif}.meme-search-wrap input::placeholder{color:#d0d5d9}
+.external-sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 42px;align-items:start}
+.external-sound-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px;background:#41484f;border:1px solid #68727b;border-radius:12px;overflow:hidden}
+.external-sound-card iframe{display:block;width:110px;height:230px;max-width:100%;border-radius:7px;background:transparent}
+.external-sound-card p{width:100%;min-height:30px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px;color:#f8f9fa;font-size:11px;font-weight:700}
+.external-sound-card p a{flex:none;color:#e0e8ee;font-size:10px;font-weight:500}
+.external-sound-card[hidden]{display:none}
+@media(max-width:900px){.external-sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.external-sound-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.external-sound-card{padding:6px}.external-sound-card iframe{width:110px;height:230px}}
