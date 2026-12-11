@@ -96,3 +96,102 @@ if (memeToggle && memeGrid && memeSearch) {
   setMemeVisibility(memesVisible);
   memeToggle.addEventListener("click", () => setMemeVisibility(memeGrid.hidden));
 }
+
+
+// Dev Uploaded: public shared sounds, with password-protected admin uploads.
+const SB_URL = "https://frnytbbrqoruitvgxmcu.supabase.co";
+const SB_KEY = "sb_publishable_DXwVGBEE7fDJbEQg5gD7-g_kJCqWOYU";
+const DEV_BUCKET = "dev-uploaded";
+let devSounds = [];
+let devAdminPassword = "";
+const devGrid = $("devUploadedGrid");
+const devCount = $("devUploadedCount");
+const devPanel = $("devUploadPanel");
+const devFileInput = $("devFileInput");
+
+function devFileName(path) {
+  return path.replace(/^[0-9a-f-]{36}-/i, "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+}
+async function loadDevSounds() {
+  try {
+    const response = await fetch(SB_URL + "/storage/v1/object/list/" + DEV_BUCKET, {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ prefix: "", limit: 500, offset: 0, sortBy: { column: "name", order: "asc" } })
+    });
+    if (!response.ok) throw new Error("Could not load shared sounds (" + response.status + ").");
+    const files = await response.json();
+    devSounds = files.filter(f => f.name && !f.name.endsWith("/")).map(f => ({
+      id: f.name,
+      name: devFileName(f.name),
+      url: SB_URL + "/storage/v1/object/public/" + DEV_BUCKET + "/" + encodeURIComponent(f.name).replace(/%2F/g,"/")
+    }));
+    renderDevSounds();
+  } catch (err) {
+    devGrid.innerHTML = '<p class="empty-state">' + escapeHTML(err.message) + '</p>';
+  }
+}
+function renderDevSounds() {
+  devCount.textContent = devSounds.length;
+  devGrid.innerHTML = devSounds.map(s => '<button class="sound-card" type="button" data-dev-id="' + escapeHTML(s.id) + '"><span class="sound-icon">♫</span><span class="sound-info"><span class="sound-name">' + escapeHTML(s.name) + '</span><span class="sound-sub">Shared sound</span></span><span class="play-indicator">▶</span></button>').join("");
+}
+$("devAdminButton").addEventListener("click", () => {
+  if (devPanel.hidden) {
+    const password = prompt("Enter the Dev Uploaded admin password:");
+    if (password === null || !password) return;
+    devAdminPassword = password;
+    devPanel.hidden = false;
+    $("devAdminButton").textContent = "Lock admin";
+    notify("Admin upload unlocked for this tab.");
+  } else {
+    devAdminPassword = "";
+    devPanel.hidden = true;
+    $("devAdminButton").textContent = "Admin upload";
+    notify("Admin upload locked.");
+  }
+});
+$("devChooseFile").addEventListener("click", () => devFileInput.click());
+devFileInput.addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!devAdminPassword) { notify("Unlock admin upload first."); return; }
+  const form = new FormData();
+  form.append("file", file);
+  $("devChooseFile").disabled = true;
+  $("devChooseFile").textContent = "Uploading...";
+  try {
+    const response = await fetch(SB_URL + "/functions/v1/soundhub-upload", {
+      method: "POST",
+      headers: { "x-admin-password": devAdminPassword, apikey: SB_KEY },
+      body: form
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Upload failed.");
+    notify("Uploaded " + file.name + " for everyone!");
+    await loadDevSounds();
+  } catch (err) {
+    notify(err.message);
+    if (err.message.toLowerCase().includes("incorrect")) {
+      devAdminPassword = "";
+      devPanel.hidden = true;
+      $("devAdminButton").textContent = "Admin upload";
+    }
+  } finally {
+    $("devChooseFile").disabled = false;
+    $("devChooseFile").textContent = "Choose audio";
+    devFileInput.value = "";
+  }
+});
+devGrid.addEventListener("click", e => {
+  const card = e.target.closest("[data-dev-id]");
+  if (!card) return;
+  const sound = devSounds.find(s => s.id === card.dataset.devId);
+  if (!sound) return;
+  const audio = new Audio(sound.url);
+  audio.volume = masterVolume;
+  activeSources.push(audio);
+  audio.onended = () => { activeSources = activeSources.filter(x => x !== audio); };
+  audio.onerror = () => notify("Couldn't play this shared sound.");
+  audio.play().catch(() => notify("Tap again to play this sound."));
+});
+loadDevSounds();
