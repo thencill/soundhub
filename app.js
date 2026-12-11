@@ -19,7 +19,22 @@ async function dbPut(sound){const db=await dbOpen();return new Promise((resolve,
 async function dbDelete(id){const db=await dbOpen();return new Promise((resolve,reject)=>{const r=db.transaction("sounds","readwrite").objectStore("sounds").delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
 function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function cardMarkup(sound,index,isCustom){const label=isCustom?"Uploaded audio":sound.category;const gradients=["linear-gradient(110deg,#ff3038 0%,#ff9348 100%)","linear-gradient(110deg,#8bd64d 0%,#c7e66c 100%)","linear-gradient(110deg,#f3a65a 0%,#ffe36c 100%)","linear-gradient(110deg,#55d6dc 0%,#0757b5 100%)"];const gradient=isCustom?'linear-gradient(110deg,'+escapeHTML(sound.color||"#8b72f8")+',color-mix(in srgb,'+escapeHTML(sound.color||"#8b72f8")+',white 42%))':gradients[starterSounds.indexOf(sound)%gradients.length];return '<button class="sound-card" type="button" data-id="'+escapeHTML(sound.id)+'" style="--card-color:'+escapeHTML(sound.color||"#987cff")+';--card-gradient:'+gradient+'" aria-label="Play '+escapeHTML(sound.name)+'"><span class="sound-icon">'+(isCustom?"♫":sound.icon)+'</span><span class="sound-info"><span class="sound-name">'+escapeHTML(sound.name)+'</span><span class="sound-sub">'+label+(index<9&&!isCustom?' · '+(index+1):"")+'</span></span><span class="play-indicator">▶</span>'+(isCustom?'<span class="card-menu" role="button" tabindex="0" data-edit="'+escapeHTML(sound.id)+'" aria-label="Edit '+escapeHTML(sound.name)+'">···</span>':"")+'</button>';}
+const randomButtonGradients = new Map();
+function randomGradient(sound){
+  if(!randomButtonGradients.has(sound.id)){
+    const hue=Math.floor(Math.random()*360);
+    const hue2=(hue+25+Math.floor(Math.random()*55))%360;
+    const color1='hsl('+hue+' 88% 58%)';
+    const color2='hsl('+hue2+' 88% 66%)';
+    randomButtonGradients.set(sound.id,'linear-gradient(110deg,'+color1+' 0%,'+color2+' 100%)');
+  }
+  return randomButtonGradients.get(sound.id);
+}
+function cardMarkup(sound,index,isCustom){
+  const label=isCustom?"Uploaded audio":sound.category;
+  const gradient=randomGradient(sound);
+  return '<button class="sound-card" type="button" data-id="'+escapeHTML(sound.id)+'" style="--card-color:'+escapeHTML(sound.color||"#987cff")+';--card-gradient:'+gradient+'" aria-label="Play '+escapeHTML(sound.name)+'"><span class="sound-icon">'+(isCustom?"♫":sound.icon)+'</span><span class="sound-info"><span class="sound-name">'+escapeHTML(sound.name)+'</span><span class="sound-sub">'+label+(index<9&&!isCustom?' · '+(index+1):"")+'</span></span><span class="play-indicator">▶</span>'+(isCustom?'<span class="card-menu" role="button" tabindex="0" data-edit="'+escapeHTML(sound.id)+'" aria-label="Edit '+escapeHTML(sound.name)+'">···</span>':"")+'</button>';
+}
 function render(){const q=$("search").value.trim().toLowerCase();const starters=starterSounds.filter(s=>(s.name+" "+s.category).toLowerCase().includes(q));starterGrid.innerHTML=starters.map(s=>cardMarkup(s,starterSounds.indexOf(s),false)).join("");$("starterCount").textContent=starters.length;const customs=customSounds.filter(s=>s.name.toLowerCase().includes(q));customGrid.innerHTML=customs.map((s,i)=>cardMarkup(s,i,true)).join("");$("customCount").textContent=customSounds.length;$("emptyState").style.display=customSounds.length?"none":"block";if(q&&!starters.length&&!customs.length)$("emptyState").textContent="No sounds found. Try another search.";}
 function getAudio(){if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume();return audioContext;}
 function tone(ctx,frequency,start,duration,type,volume,endFrequency){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type||"sine";osc.frequency.setValueAtTime(frequency,start);if(endFrequency)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFrequency),start+duration);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03);activeSources.push(osc);}
