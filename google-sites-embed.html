@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#495057">
+<meta name="description" content="SoundHub — your sounds, one click away.">
+<title>SoundHub — Soundboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#0e0d16;--panel:#171624;--panel2:#1d1b2d;--line:#2b293d;--text:#f5f3ff;--muted:#a09bb5;--purple:#987cff;--purple2:#7658e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 52%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}.app-shell{max-width:1180px;margin:auto;padding:0 34px}.topbar{height:82px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font:700 22px 'Space Grotesk',sans-serif;text-decoration:none;letter-spacing:-1px}.brand-accent{color:var(--purple)}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a88cff,#7155e8);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 5px 22px #8b72f844}.top-actions{display:flex;align-items:center;gap:18px}.local-badge{color:var(--muted);font-size:12px}.status-dot{display:inline-block;width:7px;height:7px;background:#55d6a0;border-radius:50%;margin-right:7px}.stop-all,.browse-button,.add-button,.primary-button{border:0;background:linear-gradient(135deg,#9c80ff,#7659e9);color:white;font-weight:700;border-radius:11px;padding:11px 16px;cursor:pointer;box-shadow:0 5px 20px #7659e933}.stop-all{background:#282538;border:1px solid #39354e;box-shadow:none;padding:10px 14px}.stop-all:hover,.browse-button:hover,.add-button:hover,.primary-button:hover{filter:brightness(1.12);transform:translateY(-1px)}main{padding:48px 0 20px}.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#a58fff;margin:0 0 10px}.hero h1{font:700 clamp(40px,6vw,62px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-3px;margin:0}.hero h1 span{color:var(--purple)}.hero-copy{color:var(--muted);font-size:15px;margin:14px 0 0}.hero-note{display:flex;align-items:center;gap:12px;color:#aaa5bd;font-size:11px;line-height:1.7;background:#191727;border:1px solid var(--line);border-radius:13px;padding:12px 16px}.note-icon{font-size:25px;color:var(--purple)}kbd{border:1px solid #514b68;background:#262337;border-radius:4px;padding:1px 5px;color:white}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#171624d9;border:1px solid var(--line);border-radius:15px;padding:12px 16px;margin-bottom:38px}.search-wrap{display:flex;align-items:center;gap:11px;flex:1;color:#a59bbf;font-size:24px}.search-wrap input{width:100%;background:none;border:0;outline:0;color:var(--text);font:14px 'DM Sans',sans-serif}.search-wrap input::placeholder{color:#77728b}.volume-control{display:flex;align-items:center;gap:10px;color:#bcb5d0;font-size:13px}.volume-control input{width:110px;accent-color:var(--purple)}.volume-control output{width:34px;color:var(--muted);font-size:12px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:17px}.section-heading h2{font:600 23px 'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}.count{font:500 11px 'DM Sans',sans-serif;color:#b2a8d2;background:#28243a;border-radius:20px;padding:4px 8px;vertical-align:middle;margin-left:6px}.section-hint{font-size:11px;color:#77728b}.sound-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:42px}.sound-card{position:relative;min-height:112px;text-align:left;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1d1b2c,#171624);color:var(--text);padding:18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:.16s;overflow:hidden}.sound-card:hover{border-color:#8069d9;transform:translateY(-2px);background:#211e34}.sound-card:active{transform:scale(.985)}.sound-card.playing{border-color:var(--card-color,var(--purple));box-shadow:0 0 0 1px var(--card-color,var(--purple)) inset,0 0 25px color-mix(in srgb,var(--card-color,var(--purple)) 18%,transparent)}.sound-icon{width:47px;height:47px;flex:none;border-radius:13px;background:color-mix(in srgb,var(--card-color,var(--purple)) 18%,#201d31);color:var(--card-color,var(--purple));display:grid;place-items:center;font-size:22px}.sound-info{min-width:0;flex:1}.sound-name{font-weight:700;font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sound-sub{display:block;font-size:11px;color:#89839d;margin-top:5px}.play-indicator{font-size:13px;color:#77718a}.card-menu{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#a8a1bd;font-size:18px;cursor:pointer;opacity:0}.sound-card:hover .card-menu,.card-menu:focus{opacity:1}.custom-heading{margin-top:4px}.add-button{padding:10px 14px;font-size:12px}.add-button span{font-size:17px;margin-right:4px}.upload-panel{border:1px dashed #51476d;background:#171624a8;border-radius:15px;min-height:112px;display:flex;align-items:center;gap:16px;padding:20px 22px;margin-bottom:15px}.upload-icon{width:46px;height:46px;border-radius:13px;background:#29223f;color:#b29fff;display:grid;place-items:center;font-size:24px}.upload-panel strong{font-size:13px}.upload-panel p{font-size:11px;color:#8f89a4;margin:5px 0 0}.browse-button{margin-left:auto;font-size:12px;padding:10px 15px}.custom-grid{margin:16px 0 8px}.custom-grid:empty{display:none}.empty-state{text-align:center;color:#77728b;font-size:12px;padding:18px 0 40px}footer{border-top:1px solid #ffffff12;padding:23px 0 30px;display:flex;justify-content:space-between;gap:14px;color:#706b80;font-size:10px}footer span:first-child{font-weight:800;color:#a59bbf}.edit-dialog{width:min(420px,calc(100% - 30px));border:1px solid #39344f;border-radius:18px;background:#191726;color:var(--text);padding:23px;box-shadow:0 20px 80px #0009}.edit-dialog::backdrop{background:#07060dbb;backdrop-filter:blur(4px)}.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:23px}.dialog-top h2{font:600 23px 'Space Grotesk',sans-serif;margin:0}.icon-button{border:0;background:none;color:#aaa2bd;font-size:25px;cursor:pointer}.field-label{display:block;color:#aaa4bc;font-size:11px;margin:16px 0 8px}.text-field{width:100%;background:#100f19;border:1px solid #3a354e;border-radius:9px;color:white;padding:12px;font:14px 'DM Sans',sans-serif;outline:none}.text-field:focus{border-color:var(--purple)}.color-row{display:flex;align-items:center;gap:12px;color:#89839d;font-size:11px}.color-row input{width:44px;height:34px;border:0;background:none;cursor:pointer}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:25px}.secondary-button,.primary-button{border-radius:9px;padding:10px 14px;font-size:12px;cursor:pointer}.secondary-button{background:#292638;color:#c6c0d5;border:1px solid #403b54}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#28243a;border:1px solid #51476d;color:white;padding:11px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.dragging .upload-panel{border-color:var(--purple);background:#28213d}
+@media(max-width:700px){.app-shell{padding:0 18px}.topbar{height:68px}.local-badge{display:none}main{padding-top:35px}.hero{align-items:flex-start}.hero-note{display:none}.hero h1{letter-spacing:-2px}.toolbar{align-items:stretch;flex-direction:column}.volume-control{justify-content:flex-end}.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sound-card{padding:13px;min-height:94px;gap:10px}.sound-icon{width:40px;height:40px}.sound-name{font-size:12px}.section-hint{display:none}.upload-panel{gap:11px;padding:15px}.upload-panel p{font-size:10px}.browse-button{padding:9px;font-size:11px}footer{flex-wrap:wrap}footer span:nth-child(2){display:none}}
+@media(max-width:390px){.sound-grid{grid-template-columns:1fr}.upload-icon{display:none}}
+
+/* Slate theme and split-gradient sound buttons */
+:root{--bg:#495057;--panel:#41484f;--panel2:#3c434a;--line:#626b73;--text:#f8f9fa;--muted:#d0d5d9;--purple:#d8e0e6;--purple2:#adb8c1}
+body{background:#495057;color:#f8f9fa}
+.brand-accent,.eyebrow,.hero h1 span{color:#e4e9ed}
+.brand-mark{background:linear-gradient(110deg,#36c5d2,#0862b5);box-shadow:none}
+.local-badge,.hero-copy,.section-hint,.sound-sub,footer,.empty-state{color:#e0e4e7}
+.toolbar{background:#41484f;border-color:#68727b}
+.search-wrap input{color:#fff}.search-wrap input::placeholder{color:#d0d5d9}
+.volume-control{color:#f0f2f4}.volume-control input{accent-color:#d7e0e6}
+.count{background:#65717a;color:#fff}
+.sound-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.sound-card{min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:#20262b;display:flex;flex-direction:column;align-items:stretch;gap:7px;overflow:visible;box-shadow:none}
+.sound-card:hover{background:transparent;border:0;transform:translateY(-3px)}
+.sound-card:active{transform:scale(.98)}
+.sound-card.playing{border:0;box-shadow:none}
+.sound-icon{width:100%;height:112px;flex:none;border-radius:160px 160px 0 0;background:var(--card-gradient,linear-gradient(110deg,#ff3939,#ff9348));color:white;display:grid;place-items:center;font-size:32px}
+.sound-info{width:100%;min-height:64px;flex:none;background:#c8d2d9;color:#26313a;padding:12px 13px;display:flex;flex-direction:column;justify-content:center}
+.sound-name{font-size:14px;color:#26313a}
+.sound-sub{font-size:11px;color:#53616b;margin-top:4px}
+.play-indicator{position:absolute;top:13px;right:13px;color:#fff;background:#26313a55;border-radius:20px;padding:5px 8px;opacity:0;transition:opacity .15s}
+.sound-card:hover .play-indicator,.sound-card:focus-visible .play-indicator{opacity:1}
+.card-menu{top:auto;bottom:15px;right:9px;color:#34414a;opacity:.5;z-index:2}
+.sound-card:hover .card-menu,.card-menu:focus{opacity:1}
+.stop-all{background:#3a4249;border-color:#737d85;color:#fff}
+.stop-all:hover{background:#30373d}
+.stop-all,.browse-button,.add-button,.primary-button{box-shadow:none}
+.stop-all:hover,.browse-button:hover,.add-button:hover,.primary-button:hover{filter:brightness(1.08)}
+.add-button,.browse-button,.primary-button{background:#d4dde3;color:#27323a}
+.upload-panel{background:#41484f;border-color:#b4c0c8}
+.upload-icon{background:#c8d2d9;color:#34414a}
+.edit-dialog{background:#41484f;border-color:#77828a;color:#fff}
+.text-field{background:#343b42;border-color:#78838b;color:#fff}
+.secondary-button{background:#343b42;color:#fff;border-color:#78838b}
+.toast{background:#30383f;border-color:#87939c}
+footer{border-color:#ffffff35}
+@media(max-width:700px){.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sound-card{padding:0;min-height:0;gap:6px}.sound-icon{width:100%;height:94px}.sound-info{min-height:58px;padding:10px}.sound-name{font-size:12px}}
+@media(max-width:390px){.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-icon{height:82px}}
+
+/* Embedded community sound buttons */
+.external-sound-grid{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 42px}
+.external-sound-card{width:150px;min-height:265px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;background:#41484f;border:1px solid #68727b;border-radius:13px;overflow:hidden}
+.external-sound-card iframe{display:block;border-radius:8px;background:transparent}
+.external-sound-card p{width:100%;margin:0;display:flex;justify-content:space-between;align-items:center;color:#f8f9fa;font-size:12px;font-weight:700}
+.external-sound-card a{color:#e0e8ee;font-size:11px;font-weight:500}
+
+/* Meme library embeds */
+.meme-search-wrap{display:flex;align-items:center;gap:10px;margin:-3px 0 18px;padding:11px 14px;background:#41484f;border:1px solid #68727b;border-radius:11px;color:#e0e4e7}
+.meme-search-wrap span{font-size:22px}.meme-search-wrap input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:13px 'DM Sans',sans-serif}.meme-search-wrap input::placeholder{color:#d0d5d9}
+.external-sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 42px;align-items:start}
+.external-sound-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px;background:#41484f;border:1px solid #68727b;border-radius:12px;overflow:hidden}
+.external-sound-card iframe{display:block;width:110px;height:230px;max-width:100%;border-radius:7px;background:transparent}
+.external-sound-card p{width:100%;min-height:30px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px;color:#f8f9fa;font-size:11px;font-weight:700}
+.external-sound-card p a{flex:none;color:#e0e8ee;font-size:10px;font-weight:500}
+.external-sound-card[hidden]{display:none}
+@media(max-width:900px){.external-sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.external-sound-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.external-sound-card{padding:6px}.external-sound-card iframe{width:110px;height:230px}}
+
+/* Meme library visibility control */
+.meme-heading-actions{display:flex;align-items:center;gap:14px}
+.meme-toggle{border:1px solid #9aa6ae;background:#343c43;color:#fff;border-radius:9px;padding:9px 13px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.meme-toggle:hover{background:#293138}
+.external-sound-grid[hidden],.meme-search-wrap[hidden]{display:none}
+@media(max-width:700px){.meme-heading-actions{gap:8px;flex-direction:column;align-items:flex-end}.meme-toggle{padding:8px 10px}}
+
+/* Respect hidden panels even when component styles define display. */
+[hidden]{display:none!important}
+
+html, body { margin:0; min-height:100%; width:100%; background:#495057; }
+body { padding:0; }
+.app-shell { width:100%; max-width:none; margin:0 auto; }
+</style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SoundHub home"><span class="brand-mark">♫</span><span>sound<span class="brand-accent">hub</span></span></a>
+      <div class="top-actions">
+        <span class="local-badge"><span class="status-dot"></span> Shared + local sounds</span>
+        <button class="stop-all" id="stopAll" type="button">■ <span>Stop all</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SOUND SPACE</p>
+          <h1>Make some <span>noise.</span></h1>
+          <p class="hero-copy">Tap a sound. Set the mood. Make it yours.</p>
+        </div>
+        <div class="hero-note"><span class="note-icon">♫</span><span>Press <kbd>1</kbd>–<kbd>9</kbd> to play<br>the first sounds</span></div>
+      </section>
+
+      <section class="toolbar" aria-label="Sound controls">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search sounds..." autocomplete="off"></label>
+        <div class="volume-control"><span aria-hidden="true">◖))</span><input id="masterVolume" type="range" min="0" max="100" value="75" aria-label="Master volume"><output id="volumeValue">75%</output></div>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">THE STARTER PACK</p><h2>Quick sounds <span class="count" id="starterCount">9</span></h2></div>
+        <span class="section-hint">Click to play · Click again to layer</span>
+      </section>
+      <section class="sound-grid" id="starterGrid" aria-label="Starter sounds"></section>
+
+      <section class="section-heading meme-heading">
+        <div><p class="eyebrow">COMMUNITY SOUNDS</p><h2>Meme sounds <span class="count">102</span></h2></div>
+        <div class="meme-heading-actions"><span class="section-hint">Embedded from SoundInstants · source links included</span><button class="meme-toggle" id="toggleMemeSounds" type="button" aria-expanded="true">Hide meme sounds</button></div>
+      </section>
+      <label class="meme-search-wrap"><span>⌕</span><input id="memeSearch" type="search" placeholder="Search meme sounds..." autocomplete="off"></label>
+      <section class="external-sound-grid" id="memeGrid" aria-label="Meme sounds from SoundInstants">
+<div class="external-sound-card" data-meme-name="faaah">
+  <iframe src="https://soundinstants.com/sound/faaah/embed" title="FAAAH" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>FAAAH <a href="https://soundinstants.com/sound/faaah" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="bruh">
+  <iframe src="https://soundinstants.com/sound/bruh/embed" title="BRUH" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>BRUH <a href="https://soundinstants.com/sound/bruh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="vine boom sound">
+  <iframe src="https://soundinstants.com/sound/vine-boom-sound/embed" title="VINE BOOM SOUND" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>VINE BOOM SOUND <a href="https://soundinstants.com/sound/vine-boom-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fart">
+  <iframe src="https://soundinstants.com/sound/fart/embed" title="Fart" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Fart <a href="https://soundinstants.com/sound/fart" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="michael jackson hee hee">
+  <iframe src="https://soundinstants.com/sound/michael-jackson-hee-hee/embed" title="Michael Jackson Hee Hee" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Michael Jackson Hee Hee <a href="https://soundinstants.com/sound/michael-jackson-hee-hee" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="anime wow">
+  <iframe src="https://soundinstants.com/sound/anime-wow/embed" title="Anime Wow" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Anime Wow <a href="https://soundinstants.com/sound/anime-wow" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="rizz sound effect">
+  <iframe src="https://soundinstants.com/sound/rizz-sound-effect/embed" title="Rizz sound effect" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Rizz sound effect <a href="https://soundinstants.com/sound/rizz-sound-effect" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fahhh">
+  <iframe src="https://soundinstants.com/sound/fahhh/embed" title="Fahhh" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Fahhh <a href="https://soundinstants.com/sound/fahhh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="among us role reveal sound">
+  <iframe src="https://soundinstants.com/sound/among-us-role-reveal-sound/embed" title="Among Us role reveal sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Among Us role reveal sound <a href="https://soundinstants.com/sound/among-us-role-reveal-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="chicken on tree screaming">
+  <iframe src="https://soundinstants.com/sound/chicken-on-tree-screaming/embed" title="Chicken on tree screaming" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Chicken on tree screaming <a href="https://soundinstants.com/sound/chicken-on-tree-screaming" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="spongebob fail">
+  <iframe src="https://soundinstants.com/sound/spongebob-fail/embed" title="SpongeBob Fail" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>SpongeBob Fail <a href="https://soundinstants.com/sound/spongebob-fail" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="apple pay">
+  <iframe src="https://soundinstants.com/sound/apple-pay/embed" title="Apple Pay" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Apple Pay <a href="https://soundinstants.com/sound/apple-pay" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="the undertaker bell">
+  <iframe src="https://soundinstants.com/sound/the-undertaker-bell/embed" title="The Undertaker Bell" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>The Undertaker Bell <a href="https://soundinstants.com/sound/the-undertaker-bell" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fart button">
+  <iframe src="https://soundinstants.com/sound/fart-button/embed" title="Fart Button" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Fart Button <a href="https://soundinstants.com/sound/fart-button" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="dexter meme">
+  <iframe src="https://soundinstants.com/sound/dexter-meme/embed" title="Dexter meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Dexter meme <a href="https://soundinstants.com/sound/dexter-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="shocked sound">
+  <iframe src="https://soundinstants.com/sound/shocked-sound/embed" title="Shocked sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Shocked sound <a href="https://soundinstants.com/sound/shocked-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="tuco: get out">
+  <iframe src="https://soundinstants.com/sound/tuco-get-out/embed" title="Tuco: GET OUT" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Tuco: GET OUT <a href="https://soundinstants.com/sound/tuco-get-out" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="spiderman meme song">
+  <iframe src="https://soundinstants.com/sound/spiderman-meme-song/embed" title="spiderman meme song" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>spiderman meme song <a href="https://soundinstants.com/sound/spiderman-meme-song" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="tiki tiki boosted">
+  <iframe src="https://soundinstants.com/sound/tiki-tiki-boosted/embed" title="Tiki tiki boosted" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Tiki tiki boosted <a href="https://soundinstants.com/sound/tiki-tiki-boosted" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="baby laughing meme">
+  <iframe src="https://soundinstants.com/sound/baby-laughing-meme/embed" title="baby laughing meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>baby laughing meme <a href="https://soundinstants.com/sound/baby-laughing-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="romanceeeeeeeeeeeeee">
+  <iframe src="https://soundinstants.com/sound/romanceeeeeeeeeeeeee/embed" title="romanceeeeeeeeeeeeee" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>romanceeeeeeeeeeeeee <a href="https://soundinstants.com/sound/romanceeeeeeeeeeeeee" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="cat laugh meme 1">
+  <iframe src="https://soundinstants.com/sound/cat-laugh-meme-1/embed" title="cat laugh meme 1" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>cat laugh meme 1 <a href="https://soundinstants.com/sound/cat-laugh-meme-1" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="barkandfart">
+  <iframe src="https://soundinstants.com/sound/bark-fart/embed" title="barkandfart" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>bark&amp;fart <a href="https://soundinstants.com/sound/bark-fart" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="mlg air horn">
+  <iframe src="https://soundinstants.com/sound/mlg-air-horn/embed" title="MLG AIR HORN" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>MLG AIR HORN <a href="https://soundinstants.com/sound/mlg-air-horn" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fahhhhh">
+  <iframe src="https://soundinstants.com/sound/fahhhhh/embed" title="FAHHHHH" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>FAHHHHH <a href="https://soundinstants.com/sound/fahhhhh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="metal pipe clang">
+  <iframe src="https://soundinstants.com/sound/metal-pipe-clang/embed" title="Metal pipe clang" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Metal pipe clang <a href="https://soundinstants.com/sound/metal-pipe-clang" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="sad violin">
+  <iframe src="https://soundinstants.com/sound/sad-violin-the-meme-one/embed" title="Sad Violin" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Sad Violin <a href="https://soundinstants.com/sound/sad-violin-the-meme-one" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="m e o w">
+  <iframe src="https://soundinstants.com/sound/m-e-o-w/embed" title="M e o w" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>M e o w <a href="https://soundinstants.com/sound/m-e-o-w" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="taco bell bong">
+  <iframe src="https://soundinstants.com/sound/taco-bell-bong/embed" title="Taco Bell Bong" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Taco Bell Bong <a href="https://soundinstants.com/sound/taco-bell-bong" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="punch sound">
+  <iframe src="https://soundinstants.com/sound/punch-sound/embed" title="Punch Sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Punch Sound <a href="https://soundinstants.com/sound/punch-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="meme">
+  <iframe src="https://soundinstants.com/sound/meme/embed" title="Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Meme <a href="https://soundinstants.com/sound/meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="buzzer">
+  <iframe src="https://soundinstants.com/sound/buzzer/embed" title="Buzzer" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Buzzer <a href="https://soundinstants.com/sound/buzzer" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fart with reverb">
+  <iframe src="https://soundinstants.com/sound/fart-with-reverb/embed" title="fart with reverb" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>fart with reverb <a href="https://soundinstants.com/sound/fart-with-reverb" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="sexy sax">
+  <iframe src="https://soundinstants.com/sound/sexy-sax/embed" title="Sexy Sax" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Sexy Sax <a href="https://soundinstants.com/sound/sexy-sax" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="emotional damage meme">
+  <iframe src="https://soundinstants.com/sound/emotional-damage-meme/embed" title="Emotional Damage Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Emotional Damage Meme <a href="https://soundinstants.com/sound/emotional-damage-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="goofy ahh sounds">
+  <iframe src="https://soundinstants.com/sound/goofy-ahh-sounds/embed" title="goofy ahh sounds" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>goofy ahh sounds <a href="https://soundinstants.com/sound/goofy-ahh-sounds" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="sad meow song">
+  <iframe src="https://soundinstants.com/sound/sad-meow-song/embed" title="sad meow song" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>sad meow song <a href="https://soundinstants.com/sound/sad-meow-song" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="run vine">
+  <iframe src="https://soundinstants.com/sound/run-vine/embed" title="RUN vine" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>RUN vine <a href="https://soundinstants.com/sound/run-vine" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="oh my god bro oh hell nah man">
+  <iframe src="https://soundinstants.com/sound/oh-my-god-bro-oh-hell-nah-man/embed" title="oh my god bro oh hell nah man" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>oh my god bro oh hell nah man <a href="https://soundinstants.com/sound/oh-my-god-bro-oh-hell-nah-man" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="67">
+  <iframe src="https://soundinstants.com/sound/67/embed" title="67" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>67 <a href="https://soundinstants.com/sound/67" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="rizz sounds">
+  <iframe src="https://soundinstants.com/sound/rizz-sounds/embed" title="Rizz sounds" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Rizz sounds <a href="https://soundinstants.com/sound/rizz-sounds" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="scream meme">
+  <iframe src="https://soundinstants.com/sound/scream-meme/embed" title="Scream meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Scream meme <a href="https://soundinstants.com/sound/scream-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="snore mimimimimimi">
+  <iframe src="https://soundinstants.com/sound/snore-mimimimimimi/embed" title="Snore mimimimimimi" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Snore mimimimimimi <a href="https://soundinstants.com/sound/snore-mimimimimimi" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="long brain fart">
+  <iframe src="https://soundinstants.com/sound/long-brain-fart/embed" title="Long brain fart" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Long brain fart <a href="https://soundinstants.com/sound/long-brain-fart" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="oh my god meme">
+  <iframe src="https://soundinstants.com/sound/oh-my-god-meme/embed" title="Oh My God Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Oh My God Meme <a href="https://soundinstants.com/sound/oh-my-god-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="yaaaaaaaay">
+  <iframe src="https://soundinstants.com/sound/yaaaaaaaay/embed" title="YAAAAAAAAY" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>YAAAAAAAAY <a href="https://soundinstants.com/sound/yaaaaaaaay" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="goku drip">
+  <iframe src="https://soundinstants.com/sound/goku-drip/embed" title="goku drip" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>goku drip <a href="https://soundinstants.com/sound/goku-drip" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="du bist gut genug">
+  <iframe src="https://soundinstants.com/sound/du-bist-gut-genug/embed" title="Du bist gut genug" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Du bist gut genug <a href="https://soundinstants.com/sound/du-bist-gut-genug" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="meme mp3">
+  <iframe src="https://soundinstants.com/sound/meme-mp3/embed" title="Meme mp3" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Meme mp3 <a href="https://soundinstants.com/sound/meme-mp3" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="and his name is john cena">
+  <iframe src="https://soundinstants.com/sound/and-his-name-is-john-cenaaaaaa/embed" title="and his name is John Cena" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>and his name is John Cena <a href="https://soundinstants.com/sound/and-his-name-is-john-cenaaaaaa" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="windows xp shutdown">
+  <iframe src="https://soundinstants.com/sound/windows-xp-shutdown/embed" title="windows xp shutdown" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>windows xp shutdown <a href="https://soundinstants.com/sound/windows-xp-shutdown" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="among us">
+  <iframe src="https://soundinstants.com/sound/among-us/embed" title="Among us" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Among us <a href="https://soundinstants.com/sound/among-us" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="iphone notification">
+  <iframe src="https://soundinstants.com/sound/iphone-notification/embed" title="iPhone Notification" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>iPhone Notification <a href="https://soundinstants.com/sound/iphone-notification" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="minecraft hurt">
+  <iframe src="https://soundinstants.com/sound/minecraft-hurt/embed" title="Minecraft Hurt" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Minecraft Hurt <a href="https://soundinstants.com/sound/minecraft-hurt" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="wow anime meme">
+  <iframe src="https://soundinstants.com/sound/wow-anime-meme/embed" title="Wow Anime meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Wow Anime meme <a href="https://soundinstants.com/sound/wow-anime-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="roblox death sound effect">
+  <iframe src="https://soundinstants.com/sound/roblox-death-sound-effect/embed" title="Roblox Death Sound Effect" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Roblox Death Sound Effect <a href="https://soundinstants.com/sound/roblox-death-sound-effect" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="fart meme sound">
+  <iframe src="https://soundinstants.com/sound/fart-meme-sound-better-and-louder/embed" title="Fart Meme Sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Fart Meme Sound <a href="https://soundinstants.com/sound/fart-meme-sound-better-and-louder" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="what bottom text meme">
+  <iframe src="https://soundinstants.com/sound/what-bottom-text-meme-sanctuary-guardian/embed" title="What Bottom Text Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>What Bottom Text Meme <a href="https://soundinstants.com/sound/what-bottom-text-meme-sanctuary-guardian" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="shut up!">
+  <iframe src="https://soundinstants.com/sound/shut-up/embed" title="Shut up!" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Shut up! <a href="https://soundinstants.com/sound/shut-up" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="deja vu meme">
+  <iframe src="https://soundinstants.com/sound/deja-vu-meme/embed" title="DEJA VU MEME" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>DEJA VU MEME <a href="https://soundinstants.com/sound/deja-vu-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="aayein meme">
+  <iframe src="https://soundinstants.com/sound/aayein-meme/embed" title="Aayein Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Aayein Meme <a href="https://soundinstants.com/sound/aayein-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="omae wa mou shindeiru nani">
+  <iframe src="https://soundinstants.com/sound/omae-wa-mou-shindeiru-nani/embed" title="omae wa mou shindeiru NANI" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>omae wa mou shindeiru NANI <a href="https://soundinstants.com/sound/omae-wa-mou-shindeiru-nani" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="minecraft eating sound">
+  <iframe src="https://soundinstants.com/sound/minecraft-eating-sound/embed" title="minecraft eating sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>minecraft eating sound <a href="https://soundinstants.com/sound/minecraft-eating-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="lego breaking">
+  <iframe src="https://soundinstants.com/sound/lego-breaking/embed" title="lego breaking" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>lego breaking <a href="https://soundinstants.com/sound/lego-breaking" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="mi bombo">
+  <iframe src="https://soundinstants.com/sound/mi-bombo/embed" title="MI BOMBO" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>MI BOMBO <a href="https://soundinstants.com/sound/mi-bombo" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="wait wait wait what the hell legend sound">
+  <iframe src="https://soundinstants.com/sound/wait-wait-wait-what-the-hell-legend-sound/embed" title="Wait wait wait what the hell legend sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Wait wait wait what the hell legend sound <a href="https://soundinstants.com/sound/wait-wait-wait-what-the-hell-legend-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="are baap re yaad aya">
+  <iframe src="https://soundinstants.com/sound/are-baap-re-yaad-aya/embed" title="Are baap re yaad aya" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Are baap re yaad aya <a href="https://soundinstants.com/sound/are-baap-re-yaad-aya" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="akh">
+  <iframe src="https://soundinstants.com/sound/akh/embed" title="AKH" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>AKH <a href="https://soundinstants.com/sound/akh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="minecraft villager sound">
+  <iframe src="https://soundinstants.com/sound/minecraft-villager-sound/embed" title="Minecraft Villager Sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Minecraft Villager Sound <a href="https://soundinstants.com/sound/minecraft-villager-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="elevator music background">
+  <iframe src="https://soundinstants.com/sound/elevator-music-background/embed" title="Elevator Music Background" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Elevator Music Background <a href="https://soundinstants.com/sound/elevator-music-background" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="lizard button">
+  <iframe src="https://soundinstants.com/sound/lizard-button/embed" title="LIZARD BUTTON" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>LIZARD BUTTON <a href="https://soundinstants.com/sound/lizard-button" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="the price is right losing horn">
+  <iframe src="https://soundinstants.com/sound/the-price-is-right-losing-horn/embed" title="The Price is Right Losing Horn" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>The Price is Right Losing Horn <a href="https://soundinstants.com/sound/the-price-is-right-losing-horn" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="lobotomy sound effect">
+  <iframe src="https://soundinstants.com/sound/lobotomy-sound-effect/embed" title="Lobotomy Sound Effect" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Lobotomy Sound Effect <a href="https://soundinstants.com/sound/lobotomy-sound-effect" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="punch sound effect meme">
+  <iframe src="https://soundinstants.com/sound/punch-sound-effect-meme/embed" title="punch sound effect meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>punch sound effect meme <a href="https://soundinstants.com/sound/punch-sound-effect-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="yippee tbh">
+  <iframe src="https://soundinstants.com/sound/yippee-tbh/embed" title="yippee tbh" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>yippee tbh <a href="https://soundinstants.com/sound/yippee-tbh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="nani full">
+  <iframe src="https://soundinstants.com/sound/nani-full/embed" title="Nani FULL" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Nani FULL <a href="https://soundinstants.com/sound/nani-full" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="bad to the bone riff">
+  <iframe src="https://soundinstants.com/sound/bad-to-the-bone-riff/embed" title="Bad to the Bone Riff" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Bad to the Bone Riff <a href="https://soundinstants.com/sound/bad-to-the-bone-riff" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="crickets">
+  <iframe src="https://soundinstants.com/sound/crickets/embed" title="Crickets" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Crickets <a href="https://soundinstants.com/sound/crickets" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="snapchat message">
+  <iframe src="https://soundinstants.com/sound/snapchat-message/embed" title="Snapchat message" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Snapchat message <a href="https://soundinstants.com/sound/snapchat-message" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="discord troll">
+  <iframe src="https://soundinstants.com/sound/discord-troll/embed" title="discord troll" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>discord troll <a href="https://soundinstants.com/sound/discord-troll" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="my name is jeff">
+  <iframe src="https://soundinstants.com/sound/my-name-is-jeff/embed" title="My Name Is Jeff" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>My Name Is Jeff <a href="https://soundinstants.com/sound/my-name-is-jeff" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="bad to the bone meme">
+  <iframe src="https://soundinstants.com/sound/bad-to-the-bone-meme/embed" title="Bad to the Bone Meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Bad to the Bone Meme <a href="https://soundinstants.com/sound/bad-to-the-bone-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="1,000,000,000 iq">
+  <iframe src="https://soundinstants.com/sound/1000000000-iq/embed" title="1,000,000,000 IQ" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>1,000,000,000 IQ <a href="https://soundinstants.com/sound/1000000000-iq" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="frog laughing meme">
+  <iframe src="https://soundinstants.com/sound/frog-laughing-meme/embed" title="frog laughing meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>frog laughing meme <a href="https://soundinstants.com/sound/frog-laughing-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="erm what the sigma">
+  <iframe src="https://soundinstants.com/sound/erm-what-the-sigma/embed" title="erm what the sigma" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>erm what the sigma <a href="https://soundinstants.com/sound/erm-what-the-sigma" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="baba booey">
+  <iframe src="https://soundinstants.com/sound/baba-booey/embed" title="Baba Booey" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Baba Booey <a href="https://soundinstants.com/sound/baba-booey" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="my mommy said no more skibidi toilet">
+  <iframe src="https://soundinstants.com/sound/my-mommy-said-no-more-skibidi-toilet/embed" title="my mommy said no more skibidi toilet" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>my mommy said no more skibidi toilet <a href="https://soundinstants.com/sound/my-mommy-said-no-more-skibidi-toilet" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="za warudo time stop">
+  <iframe src="https://soundinstants.com/sound/za-warudo-time-stop/embed" title="ZA WARUDO TIME STOP" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>ZA WARUDO TIME STOP <a href="https://soundinstants.com/sound/za-warudo-time-stop" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="explosion meme">
+  <iframe src="https://soundinstants.com/sound/explosion-meme/embed" title="Explosion meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Explosion meme <a href="https://soundinstants.com/sound/explosion-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="sans voice">
+  <iframe src="https://soundinstants.com/sound/sans-voice/embed" title="sans voice" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>sans voice <a href="https://soundinstants.com/sound/sans-voice" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="super mario death">
+  <iframe src="https://soundinstants.com/sound/super-mario-death/embed" title="Super Mario Death" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Super Mario Death <a href="https://soundinstants.com/sound/super-mario-death" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="rizzbot laugh">
+  <iframe src="https://soundinstants.com/sound/rizzbot-laugh/embed" title="Rizzbot laugh" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Rizzbot laugh <a href="https://soundinstants.com/sound/rizzbot-laugh" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="ronaldo siuuuu">
+  <iframe src="https://soundinstants.com/sound/ronaldo-siuuuu/embed" title="RONALDO SIUUUU" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>RONALDO SIUUUU <a href="https://soundinstants.com/sound/ronaldo-siuuuu" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="oooh my god">
+  <iframe src="https://soundinstants.com/sound/oooh-my-god/embed" title="OOOH MY GOD" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>OOOH MY GOD <a href="https://soundinstants.com/sound/oooh-my-god" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="wilhelm scream">
+  <iframe src="https://soundinstants.com/sound/wilhelm-scream/embed" title="Wilhelm Scream" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Wilhelm Scream <a href="https://soundinstants.com/sound/wilhelm-scream" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="helicopter helicopter">
+  <iframe src="https://soundinstants.com/sound/helicopter-helicopter-parakofer-parakofer/embed" title="helicopter helicopter" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>helicopter helicopter <a href="https://soundinstants.com/sound/helicopter-helicopter-parakofer-parakofer" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="rat dance music">
+  <iframe src="https://soundinstants.com/sound/rat-dance-music/embed" title="Rat dance Music" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Rat dance Music <a href="https://soundinstants.com/sound/rat-dance-music" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="bone crack">
+  <iframe src="https://soundinstants.com/sound/bone-crack/embed" title="Bone Crack" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Bone Crack <a href="https://soundinstants.com/sound/bone-crack" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="oiia oiia sound">
+  <iframe src="https://soundinstants.com/sound/oiia-oiia-sound/embed" title="oiia oiia Sound" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>oiia oiia Sound <a href="https://soundinstants.com/sound/oiia-oiia-sound" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="yo phone lining">
+  <iframe src="https://soundinstants.com/sound/yo-phone-lining/embed" title="Yo phone lining" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Yo phone lining <a href="https://soundinstants.com/sound/yo-phone-lining" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="slip fart - cuffem">
+  <iframe src="https://soundinstants.com/sound/slip-fart-cuffem/embed" title="Slip Fart - Cuffem" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Slip Fart - Cuffem <a href="https://soundinstants.com/sound/slip-fart-cuffem" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+<div class="external-sound-card" data-meme-name="galaxy meme">
+  <iframe src="https://soundinstants.com/sound/galaxy-meme/embed" title="Galaxy meme" width="110" height="230" style="max-width:100%;border:0;overflow:hidden;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Galaxy meme <a href="https://soundinstants.com/sound/galaxy-meme" target="_blank" rel="noopener noreferrer">Source</a></p>
+</div>
+      </section>
+
+
+      <section class="section-heading">
+        <div><p class="eyebrow">SHARED LIBRARY</p><h2>Dev Uploaded <span class="count" id="devUploadedCount">0</span></h2></div>
+        <button class="add-button" id="devAdminButton" type="button">Admin upload</button>
+      </section>
+      <section class="upload-panel" id="devUploadPanel" hidden>
+        <div class="upload-icon">☁</div>
+        <div><strong>Upload a shared sound</strong><p>MP3, WAV, OGG · up to 20 MB · available to everyone</p></div>
+        <button class="browse-button" id="devChooseFile" type="button">Choose audio</button>
+        <input id="devFileInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/webm,.mp3,.wav,.ogg,.m4a" hidden>
+      </section>
+      <section class="sound-grid" id="devUploadedGrid" aria-label="Shared Dev Uploaded sounds"></section>
+
+      <section class="section-heading custom-heading">
+        <div><p class="eyebrow">MAKE IT YOURS</p><h2>My sounds <span class="count" id="customCount">0</span></h2></div>
+        <button class="add-button" id="addSound" type="button"><span>＋</span> Add sounds</button>
+      </section>
+      <section class="upload-panel" id="uploadPanel">
+        <div class="upload-icon">↥</div>
+        <div><strong>Drop your sounds here</strong><p>or browse files · MP3, WAV, OGG</p></div>
+        <button class="browse-button" id="browseFiles" type="button">Choose files</button>
+        <input id="fileInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/*,.mp3,.wav,.ogg" multiple hidden>
+      </section>
+      <section class="sound-grid custom-grid" id="customGrid" aria-label="Your uploaded sounds"></section>
+      <p class="empty-state" id="emptyState">Your uploaded sounds will show up here. Add a few and build your own board.</p>
+
+      <footer><span>SoundHub</span><span>Made for the moments that need a sound effect.</span><span class="footer-key">Dev Uploaded sounds are shared · My sounds stay in this browser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-top"><div><p class="eyebrow">CUSTOMIZE SOUND</p><h2>Edit sound</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label class="field-label" for="soundName">Button name</label>
+      <input id="soundName" class="text-field" maxlength="36" required>
+      <label class="field-label" for="soundColor">Button color</label>
+      <div class="color-row"><input id="soundColor" type="color" value="#8b72f8"><span>Choose a color for your sound button</span></div>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveEdit" value="default">Save changes</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+
+<script>
+const starterSounds = [
+ {id:"airhorn",name:"Air Horn",icon:"📢",category:"Hype",color:"#ff8b75",kind:"synth"},
+ {id:"laser",name:"Laser",icon:"⚡",category:"Sci-fi",color:"#75d9ff",kind:"synth"},
+ {id:"rimshot",name:"Ba Dum Tss",icon:"🥁",category:"Funny",color:"#ffbd70",kind:"synth"},
+ {id:"success",name:"Success",icon:"🏆",category:"Celebration",color:"#82dfa9",kind:"synth"},
+ {id:"fail",name:"Fail",icon:"🫠",category:"Funny",color:"#ff829b",kind:"synth"},
+ {id:"notification",name:"Notification",icon:"🔔",category:"Alerts",color:"#b59aff",kind:"synth"},
+ {id:"boing",name:"Boing",icon:"🌀",category:"Funny",color:"#f0a2ff",kind:"synth"},
+ {id:"heartbeat",name:"Heartbeat",icon:"💗",category:"Effects",color:"#ff82b7",kind:"synth"},
+ {id:"whoosh",name:"Whoosh",icon:"💨",category:"Effects",color:"#8cb4ff",kind:"synth"}
+];
+const $ = id => document.getElementById(id);
+const starterGrid=$("starterGrid"),customGrid=$("customGrid"),fileInput=$("fileInput"),editDialog=$("editDialog");
+let customSounds=[],editingId=null,activeSources=[],toastTimer=null,masterVolume=.75;
+let audioContext;
+function dbOpen(){return new Promise((resolve,reject)=>{const req=indexedDB.open("soundhub-db",1);req.onupgradeneeded=()=>req.result.createObjectStore("sounds",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function dbAll(){const db=await dbOpen();return new Promise((resolve,reject)=>{const r=db.transaction("sounds").objectStore("sounds").getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function dbPut(sound){const db=await dbOpen();return new Promise((resolve,reject)=>{const r=db.transaction("sounds","readwrite").objectStore("sounds").put(sound);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+async function dbDelete(id){const db=await dbOpen();return new Promise((resolve,reject)=>{const r=db.transaction("sounds","readwrite").objectStore("sounds").delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const randomButtonGradients = new Map();
+function randomGradient(sound){
+  if(!randomButtonGradients.has(sound.id)){
+    const hue=Math.floor(Math.random()*360);
+    const hue2=(hue+25+Math.floor(Math.random()*55))%360;
+    const color1='hsl('+hue+' 88% 58%)';
+    const color2='hsl('+hue2+' 88% 66%)';
+    randomButtonGradients.set(sound.id,'linear-gradient(110deg,'+color1+' 0%,'+color2+' 100%)');
+  }
+  return randomButtonGradients.get(sound.id);
+}
+function cardMarkup(sound,index,isCustom){
+  const label=isCustom?"Uploaded audio":sound.category;
+  const gradient=randomGradient(sound);
+  return '<button class="sound-card" type="button" data-id="'+escapeHTML(sound.id)+'" style="--card-color:'+escapeHTML(sound.color||"#987cff")+';--card-gradient:'+gradient+'" aria-label="Play '+escapeHTML(sound.name)+'"><span class="sound-icon">'+(isCustom?"♫":sound.icon)+'</span><span class="sound-info"><span class="sound-name">'+escapeHTML(sound.name)+'</span><span class="sound-sub">'+label+(index<9&&!isCustom?' · '+(index+1):"")+'</span></span><span class="play-indicator">▶</span>'+(isCustom?'<span class="card-menu" role="button" tabindex="0" data-edit="'+escapeHTML(sound.id)+'" aria-label="Edit '+escapeHTML(sound.name)+'">···</span>':"")+'</button>';
+}
+function render(){const q=$("search").value.trim().toLowerCase();const starters=starterSounds.filter(s=>(s.name+" "+s.category).toLowerCase().includes(q));starterGrid.innerHTML=starters.map(s=>cardMarkup(s,starterSounds.indexOf(s),false)).join("");$("starterCount").textContent=starters.length;const customs=customSounds.filter(s=>s.name.toLowerCase().includes(q));customGrid.innerHTML=customs.map((s,i)=>cardMarkup(s,i,true)).join("");$("customCount").textContent=customSounds.length;$("emptyState").style.display=customSounds.length?"none":"block";if(q&&!starters.length&&!customs.length)$("emptyState").textContent="No sounds found. Try another search.";}
+function getAudio(){if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume();return audioContext;}
+function tone(ctx,frequency,start,duration,type,volume,endFrequency){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type||"sine";osc.frequency.setValueAtTime(frequency,start);if(endFrequency)osc.frequency.exponentialRampToValueAtTime(Math.max(1,endFrequency),start+duration);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03);activeSources.push(osc);}
+function noise(ctx,start,duration,volume,filterType,frequency){const n=Math.floor(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,n,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<n;i++)data[i]=Math.random()*2-1;const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buffer;filter.type=filterType||"lowpass";filter.frequency.value=frequency||1200;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);activeSources.push(src);}
+function playSynth(id){const c=getAudio(),t=c.currentTime,v=masterVolume*.34;switch(id){
+case"airhorn":tone(c,440,t,.75,"sawtooth",v);tone(c,554,t,.75,"sawtooth",v*.85);tone(c,659,t,.75,"sawtooth",v*.75);break;
+case"laser":tone(c,1100,t,.48,"sawtooth",v,95);break;
+case"rimshot":noise(c,t,.12,v,"highpass",1800);tone(c,170,t+.12,.28,"triangle",v*.8,65);tone(c,95,t+.22,.22,"sine",v);break;
+case"success":[523,659,784,1046].forEach((f,i)=>tone(c,f,t+i*.12,.42,"sine",v));break;
+case"fail":tone(c,310,t,.32,"triangle",v,220);tone(c,220,t+.3,.5,"triangle",v,115);break;
+case"notification":tone(c,880,t,.16,"sine",v);tone(c,1175,t+.13,.28,"sine",v);break;
+case"boing":tone(c,180,t,.55,"sine",v,650);break;
+case"heartbeat":tone(c,85,t,.13,"sine",v*1.4);tone(c,65,t+.19,.18,"sine",v);tone(c,85,t+.55,.13,"sine",v*1.4);tone(c,65,t+.74,.18,"sine",v);break;
+case"whoosh":noise(c,t,.65,v,"lowpass",1800);break;
+}}
+function playSound(id){const s=starterSounds.find(x=>x.id===id);if(s){playSynth(id);flash(id);return;}const custom=customSounds.find(x=>x.id===id);if(custom){const url=URL.createObjectURL(custom.blob),audio=new Audio(url);audio.volume=masterVolume;activeSources.push(audio);audio.onended=()=>{URL.revokeObjectURL(url);activeSources=activeSources.filter(x=>x!==audio);};audio.onerror=()=>notify("Couldn't play that audio file.");audio.play().catch(()=>notify("Tap the sound again to allow audio playback."));flash(id);}}
+function flash(id){const card=document.querySelector('.sound-card[data-id="'+CSS.escape(id)+'"]');if(card){card.classList.add("playing");setTimeout(()=>card.classList.remove("playing"),450);}}
+function stopAll(){activeSources.forEach(src=>{try{if(src instanceof HTMLAudioElement){src.pause();src.currentTime=0;}else src.stop();}catch(e){}});activeSources=[];notify("All sounds stopped");}
+async function addFiles(files){const allowed=["audio/mpeg","audio/wav","audio/x-wav","audio/ogg","audio/mp4","audio/aac","audio/webm"];let added=0;for(const file of files){if(!file.type.startsWith("audio/")&&!/\.(mp3|wav|ogg)$/i.test(file.name)){continue;}if(file.size>25*1024*1024){notify(file.name+" is over the 25 MB limit.");continue;}const sound={id:"user-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name:file.name.replace(/\.[^.]+$/,"").slice(0,36),color:["#8b72f8","#68c8d9","#f39b78","#d78be8","#76c99b"][added%5],blob:file};try{await dbPut(sound);added++;}catch(e){notify("Browser storage is full. Try a smaller file.");break;}}customSounds=await dbAll();render();if(added)notify("Added "+added+" sound"+(added===1?"":"s")+" to your board.");else if(!files.length)notify("Choose an audio file first.");}
+function openEdit(id){const sound=customSounds.find(s=>s.id===id);if(!sound)return;editingId=id;$("soundName").value=sound.name;$("soundColor").value=sound.color||"#8b72f8";editDialog.showModal();}
+$("editForm").addEventListener("submit",async e=>{if(e.submitter&&e.submitter.value==="cancel")return;e.preventDefault();const s=customSounds.find(x=>x.id===editingId);if(!s)return;s.name=$("soundName").value.trim()||"My sound";s.color=$("soundColor").value;await dbPut(s);editDialog.close();render();notify("Sound updated.");});
+$("starterGrid").addEventListener("click",e=>{const card=e.target.closest(".sound-card");if(card)playSound(card.dataset.id);});
+$("customGrid").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]");if(edit){e.stopPropagation();openEdit(edit.dataset.edit);return;}const card=e.target.closest(".sound-card");if(card)playSound(card.dataset.id);});
+$("customGrid").addEventListener("contextmenu",async e=>{const card=e.target.closest(".sound-card");if(!card)return;e.preventDefault();const s=customSounds.find(x=>x.id===card.dataset.id);if(s&&confirm('Delete "'+s.name+'"?')){await dbDelete(s.id);customSounds=await dbAll();render();notify("Sound deleted.");}});
+$("search").addEventListener("input",render);
+$("masterVolume").addEventListener("input",e=>{masterVolume=Number(e.target.value)/100;$("volumeValue").value=e.target.value+"%";});
+$("stopAll").addEventListener("click",stopAll);
+$("addSound").addEventListener("click",()=>$("fileInput").click());
+$("browseFiles").addEventListener("click",()=>$("fileInput").click());
+fileInput.addEventListener("change",e=>{addFiles(Array.from(e.target.files));fileInput.value="";});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea")||editDialog.open)return;if(e.key.toLowerCase()===" "){e.preventDefault();stopAll();return;}const n=Number(e.key);if(n>=1&&n<=9)playSound(starterSounds[n-1].id);});
+["dragenter","dragover"].forEach(name=>document.addEventListener(name,e=>{e.preventDefault();document.body.classList.add("dragging");}));
+["dragleave","drop"].forEach(name=>document.addEventListener(name,e=>{e.preventDefault();if(name==="drop")addFiles(Array.from(e.dataTransfer.files));document.body.classList.remove("dragging");}));
+(async()=>{try{customSounds=await dbAll();}catch(e){notify("This browser may not support local sound storage.");}render();})();
+const memeSearchInput = document.getElementById("memeSearch");
+if (memeSearchInput) {
+  memeSearchInput.addEventListener("input", () => {
+    const query = memeSearchInput.value.trim().toLowerCase();
+    document.querySelectorAll("#memeGrid .external-sound-card").forEach(card => {
+      card.hidden = !card.dataset.memeName.includes(query);
+    });
+  });
+}
+
+// Show/hide the community meme library; remember the preference on this device.
+const memeToggle = document.getElementById("toggleMemeSounds");
+const memeGrid = document.getElementById("memeGrid");
+const memeSearch = document.getElementById("memeSearch");
+if (memeToggle && memeGrid && memeSearch) {
+  const setMemeVisibility = visible => {
+    memeGrid.hidden = !visible;
+    memeSearch.hidden = !visible;
+    memeToggle.textContent = visible ? "Hide meme sounds" : "Show meme sounds";
+    memeToggle.setAttribute("aria-expanded", String(visible));
+    try { localStorage.setItem("soundhub-memes-visible", String(visible)); } catch (e) {}
+  };
+  let memesVisible = true;
+  try { memesVisible = localStorage.getItem("soundhub-memes-visible") !== "false"; } catch (e) {}
+  setMemeVisibility(memesVisible);
+  memeToggle.addEventListener("click", () => setMemeVisibility(memeGrid.hidden));
+}
+
+
+// Dev Uploaded: public shared sounds, with password-protected admin uploads.
+const SB_URL = "https://frnytbbrqoruitvgxmcu.supabase.co";
+const SB_KEY = "sb_publishable_DXwVGBEE7fDJbEQg5gD7-g_kJCqWOYU";
+const DEV_BUCKET = "dev-uploaded";
+let devSounds = [];
+let devAdminPassword = "";
+const devGrid = $("devUploadedGrid");
+const devCount = $("devUploadedCount");
+const devPanel = $("devUploadPanel");
+const devFileInput = $("devFileInput");
+
+function devFileName(path) {
+  return path.replace(/^[0-9a-f-]{36}-/i, "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+}
+async function loadDevSounds() {
+  try {
+    const response = await fetch(SB_URL + "/storage/v1/object/list/" + DEV_BUCKET, {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ prefix: "", limit: 500, offset: 0, sortBy: { column: "name", order: "asc" } })
+    });
+    if (!response.ok) throw new Error("Could not load shared sounds (" + response.status + ").");
+    const files = await response.json();
+    devSounds = files.filter(f => f.name && !f.name.endsWith("/")).map(f => ({
+      id: f.name,
+      name: devFileName(f.name),
+      url: SB_URL + "/storage/v1/object/public/" + DEV_BUCKET + "/" + encodeURIComponent(f.name).replace(/%2F/g,"/")
+    }));
+    renderDevSounds();
+  } catch (err) {
+    devGrid.innerHTML = '<p class="empty-state">' + escapeHTML(err.message) + '</p>';
+  }
+}
+function renderDevSounds() {
+  devCount.textContent = devSounds.length;
+  devGrid.innerHTML = devSounds.map(s => '<button class="sound-card" type="button" data-dev-id="' + escapeHTML(s.id) + '"><span class="sound-icon">♫</span><span class="sound-info"><span class="sound-name">' + escapeHTML(s.name) + '</span><span class="sound-sub">Shared sound</span></span><span class="play-indicator">▶</span></button>').join("");
+}
+$("devAdminButton").addEventListener("click", () => {
+  if (devPanel.hidden) {
+    const password = prompt("Enter the Dev Uploaded admin password:");
+    if (password === null || !password) return;
+    devAdminPassword = password;
+    devPanel.hidden = false;
+    $("devAdminButton").textContent = "Lock admin";
+    notify("Admin upload unlocked for this tab.");
+  } else {
+    devAdminPassword = "";
+    devPanel.hidden = true;
+    $("devAdminButton").textContent = "Admin upload";
+    notify("Admin upload locked.");
+  }
+});
+$("devChooseFile").addEventListener("click", () => devFileInput.click());
+devFileInput.addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!devAdminPassword) { notify("Unlock admin upload first."); return; }
+  const form = new FormData();
+  form.append("file", file);
+  $("devChooseFile").disabled = true;
+  $("devChooseFile").textContent = "Uploading...";
+  try {
+    const response = await fetch(SB_URL + "/functions/v1/soundhub-upload", {
+      method: "POST",
+      headers: { "x-admin-password": devAdminPassword, apikey: SB_KEY },
+      body: form
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Upload failed.");
+    notify("Uploaded " + file.name + " for everyone!");
+    await loadDevSounds();
+  } catch (err) {
+    notify(err.message);
+    if (err.message.toLowerCase().includes("incorrect")) {
+      devAdminPassword = "";
+      devPanel.hidden = true;
+      $("devAdminButton").textContent = "Admin upload";
+    }
+  } finally {
+    $("devChooseFile").disabled = false;
+    $("devChooseFile").textContent = "Choose audio";
+    devFileInput.value = "";
+  }
+});
+devGrid.addEventListener("click", e => {
+  const card = e.target.closest("[data-dev-id]");
+  if (!card) return;
+  const sound = devSounds.find(s => s.id === card.dataset.devId);
+  if (!sound) return;
+  const audio = new Audio(sound.url);
+  audio.volume = masterVolume;
+  activeSources.push(audio);
+  audio.onended = () => { activeSources = activeSources.filter(x => x !== audio); };
+  audio.onerror = () => notify("Couldn't play this shared sound.");
+  audio.play().catch(() => notify("Tap again to play this sound."));
+});
+loadDevSounds();
+
+</script>
+</body>
+</html>
