@@ -69,3 +69,12 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea")||e
 ["dragenter","dragover"].forEach(name=>document.addEventListener(name,e=>{e.preventDefault();document.body.classList.add("dragging");}));
 ["dragleave","drop"].forEach(name=>document.addEventListener(name,e=>{e.preventDefault();if(name==="drop")addFiles(Array.from(e.dataTransfer.files));document.body.classList.remove("dragging");}));
 (async()=>{try{customSounds=await dbAll();}catch(e){notify("This browser may not support local sound storage.");}render();})();
+const memeSearchInput = document.getElementById("memeSearch");
+if (memeSearchInput) {
+  memeSearchInput.addEventListener("input", () => {
+    const query = memeSearchInput.value.trim().toLowerCase();
+    document.querySelectorAll("#memeGrid .external-sound-card").forEach(card => {
+      card.hidden = !card.dataset.memeName.includes(query);
+    });
+  });
+}
